@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Code Rain</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: black;
+        }
+        canvas {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrixCanvas"></canvas>
+
+    <script>
+        // Mengambil elemen canvas dari HTML
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Mengatur ukuran canvas agar memenuhi seluruh layar
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        // Karakter-karakter yang akan ditampilkan (angka, huruf, simbol)
+        const characters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!@#$%^&*()_+-=[]{}|;:"\',.<>/?';
+
+        // Mengatur ukuran font
+        const fontSize = 16;
+
+        // Menghitung jumlah kolom berdasarkan lebar canvas dan ukuran font
+        const columns = Math.floor(canvas.width / fontSize);
+
+        // Membuat array untuk melacak posisi vertikal (y) setiap kolom
+        const drops = [];
+        for (let i = 0; i < columns; i++) {
+            drops[i] = 1;
+        }
+
+        // Fungsi utama untuk menggambar animasi
+        function draw() {
+            // Memberi efek transparansi pada latar belakang hitam
+            // Ini menciptakan efek 'jejak' pada kode yang jatuh
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Mengatur warna teks menjadi hijau
+            ctx.fillStyle = '#0F0';
+            ctx.font = `${fontSize}px monospace`;
+
+            // Menggambar setiap tetesan kode
+            for (let i = 0; i < drops.length; i++) {
+                // Mengambil karakter acak dari string `characters`
+                const text = characters.charAt(Math.floor(Math.random() * characters.length));
+
+                // Menggambar teks pada posisi (x, y)
+                // Posisi x adalah 'i * fontSize' (kolom), dan posisi y adalah 'drops[i] * fontSize' (baris)
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                // Jika tetesan sudah mencapai bagian bawah layar secara acak, kembalikan ke atas
+                // 'Math.random()' memastikan beberapa tetesan kembali ke atas lebih cepat dari yang lain,
+                // sehingga menciptakan efek hujan yang tidak seragam
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+
+                // Menaikkan posisi y untuk setiap tetesan agar terus bergerak ke bawah
+                drops[i]++;
+            }
+        }
+
+        // Memanggil fungsi 'draw' secara terus-menerus
+        setInterval(draw, 33); // Nilai 33 ms setara dengan sekitar 30 frame per detik
+    </script>
+
+</body>
+</html>
